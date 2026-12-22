@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<meta name="description" content="Two bot strategies bid on 30 delivery orders, twice with seats swapped. Same seed, same duel, every time.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span class="mark-cyan"></span><span class="mark-vs">VS</span><span class="mark-amber"></span></div>
+    <div>
+      <h1>BOT<span>ARENA</span></h1>
+      <p>Sealed-bid duels for autonomous bots · deterministic replays</p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="BotArena screens">
+    <button data-screen="arena" class="tab">⚔ Arena</button>
+    <button data-screen="replay" class="tab">↺ Replay</button>
+    <button data-screen="leaderboard" class="tab">🏆 Leaderboard</button>
+    <button data-screen="compare" class="tab">⇄ Version compare</button>
+    <button data-screen="developer" class="tab">&lt;/&gt; Developer</button>
+  </nav>
+</header>
+
+<main id="screen" aria-live="polite"></main>
+
+<footer class="rules-strip">
+  <strong>The discipline:</strong> 30 delivery orders (1–5 units, ceiling 8–28) · 24 capacity each seating ·
+  bid valid only above cost (3/unit), at or below ceiling, capacity permitting · lowest valid bid wins ·
+  <strong>equal bids → Seat A priority</strong> · winner earns bid − cost · sequence played twice, seats swapped ·
+  higher total wins, equal totals draw · no valid bid → nobody.
+</footer>
+
+<script type="module" src="src/arena-app.js"></script>
+</body>
+</html>
