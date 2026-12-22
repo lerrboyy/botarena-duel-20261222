@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
 const repoRoot = dirname(fileURLToPath(import.meta.url));
-const outputDir = process.env.OUTPUT_DIR || '/output';
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || '/output';
 
 function clearOutputContents(dir: string): void {
   mkdirSync(dir, { recursive: true });
